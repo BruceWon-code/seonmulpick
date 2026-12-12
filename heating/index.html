@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 난방비 계산기: 전기요·온수매트·히터 전기요금 비교 | 선물픽</title>
+<meta name="description" content="하루 몇 시간 켜는지 넣으면 전기요, 온수매트, 소형 히터, 전기 라디에이터의 한 달 전기요금이 얼마나 늘어나는지 한전 주택용 누진 요금으로 계산해요.">
+<link rel="canonical" href="https://brucewon-code.github.io/seonmulpick/heating/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="선물픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="겨울 난방비 계산기: 전기요·온수매트·히터 전기요금 비교 | 선물픽">
+<meta property="og:description" content="하루 몇 시간 켜는지 넣으면 전기요, 온수매트, 소형 히터, 전기 라디에이터의 한 달 전기요금이 얼마나 늘어나는지 한전 주택용 누진 요금으로 계산해요.">
+<meta property="og:url" content="https://brucewon-code.github.io/seonmulpick/heating/">
+<meta property="og:image" content="https://brucewon-code.github.io/seonmulpick/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2C5C">
+<link rel="icon" href="/seonmulpick/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/seonmulpick/assets/style.css?v=mxkmwqt5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"겨울 난방비 계산기","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"url":"https://brucewon-code.github.io/seonmulpick/heating/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="disclosure" role="note" aria-label="광고 안내"><div class="wrap"><p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/seonmulpick/" aria-label="선물픽 처음으로"><svg class="icon" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 24c0-4 6-6 15-6s15 2 15 6v8c0 6-6 9-15 9S9 38 9 32z" fill="var(--indigo)" stroke="var(--indigo)"/><path d="M24 19c-3-7-10-11-12-8-2 3 5 8 12 8zM24 19c3-7 10-11 12-8 2 3-5 8-12 8z" fill="var(--yuzu)" stroke="var(--yuzu)" stroke-width="2"/><circle cx="24" cy="19.5" r="3.4" fill="var(--yuzu)" stroke="var(--indigo)" stroke-width="1.6"/><path d="M15 30c6 2 12 2 18 0" stroke="#4a5b99" stroke-width="2"/></svg><span>선물픽</span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/seonmulpick/quiz/">선물 퀴즈</a><a href="/seonmulpick/heating/" aria-current="page">난방비</a><a href="/seonmulpick/housewarming/">집들이</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <h1>겨울 난방비 계산기</h1>
+  <p class="lede">난방 기기를 켜면 한 달 전기요금이 얼마나 늘어나는지 비교해요. 한전 주택용 누진 요금으로 계산합니다.</p>
+
+  <form class="panel" id="calc" onsubmit="return false">
+    <div class="field">
+      <label for="hours">하루에 몇 시간 켜세요?</label>
+      <div class="hours-row">
+        <input type="range" id="hours" min="1" max="24" step="1" value="8" aria-describedby="hours-out">
+        <output id="hours-out" class="hours-out" for="hours">8시간</output>
+      </div>
+    </div>
+    <div class="field">
+      <label for="base">난방 기기를 빼고 한 달에 쓰는 전기 (kWh)</label>
+      <p class="help">전기요금 고지서나 한전ON 앱의 ‘사용량’을 보세요. 모르면 250을 그대로 두세요.</p>
+      <input class="num" type="number" inputmode="numeric" id="base" min="0" max="2000" step="10" value="250">
+      <p class="help" id="base-bill">지금 청구액(추정): 44,880원</p>
+    </div>
+  </form>
+
+  <h2>한 달에 늘어나는 전기요금</h2>
+  <p class="note">한 달 30일, 12월 요금 기준이에요. 아래 소비전력과 비율은 우리 집 제품 라벨에 맞게 바꿀 수 있어요.</p>
+  <div class="devices">
+  <section class="device" data-device="blanket" aria-labelledby="dev-blanket">
+    <div class="device-head"><svg class="icon" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="14" width="36" height="22" rx="3"/><path d="M6 21h36M12 28c3-3 6 3 9 0s6 3 9 0 6 3 9 0"/><path d="M38 36v5h-6"/></svg><h3 id="dev-blanket">전기요 (2인용)</h3></div>
+    <p class="note">정격 약 100~250W. 온도조절기가 켰다 껐다 해서 정격보다 적게 써요.</p>
+    <div class="device-inputs">
+      <div><label for="w-blanket">소비전력 (W)</label><input class="num" type="number" inputmode="numeric" min="0" max="5000" step="10" id="w-blanket" value="180"></div>
+      <div><label for="d-blanket">켜져 있는 비율 (%)</label><input class="num" type="number" inputmode="numeric" min="0" max="100" step="5" id="d-blanket" value="40"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="won" data-out="cost">+4,380원 <small>/ 한 달</small></div>
+      <div class="meter" aria-hidden="true"><i data-out="bar" style="width:5.6399690960597475%"></i></div>
+      <div class="kwh" data-out="kwh">한 달 약 17kWh 더 써요</div>
+    </div>
+  </section>
+  <section class="device" data-device="mat" aria-labelledby="dev-mat">
+    <div class="device-head"><svg class="icon" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="20" width="28" height="18" rx="3"/><rect x="36" y="26" width="7" height="12" rx="2"/><path d="M34 30h2M11 26c2-2 4 2 6 0s4 2 6 0 4 2 6 0M11 32c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg><h3 id="dev-mat">온수매트 (2인용)</h3></div>
+    <p class="note">정격 약 250~500W. 물이 데워진 뒤에는 히터가 쉬는 시간이 길어요.</p>
+    <div class="device-inputs">
+      <div><label for="w-mat">소비전력 (W)</label><input class="num" type="number" inputmode="numeric" min="0" max="5000" step="10" id="w-mat" value="350"></div>
+      <div><label for="d-mat">켜져 있는 비율 (%)</label><input class="num" type="number" inputmode="numeric" min="0" max="100" step="5" id="d-mat" value="40"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="won" data-out="cost">+8,760원 <small>/ 한 달</small></div>
+      <div class="meter" aria-hidden="true"><i data-out="bar" style="width:11.279938192119495%"></i></div>
+      <div class="kwh" data-out="kwh">한 달 약 34kWh 더 써요</div>
+    </div>
+  </section>
+  <section class="device" data-device="heater" aria-labelledby="dev-heater">
+    <div class="device-head"><svg class="icon" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="8" width="28" height="30" rx="5"/><path d="M16 16h16M16 22h16M16 28h16"/><path d="M15 38v4M33 38v4"/></svg><h3 id="dev-heater">소형 전기히터</h3></div>
+    <p class="note">정격 약 800~2,000W. 온도조절기가 없는 제품은 켜 둔 동안 계속 써요.</p>
+    <div class="device-inputs">
+      <div><label for="w-heater">소비전력 (W)</label><input class="num" type="number" inputmode="numeric" min="0" max="5000" step="10" id="w-heater" value="1000"></div>
+      <div><label for="d-heater">켜져 있는 비율 (%)</label><input class="num" type="number" inputmode="numeric" min="0" max="100" step="5" id="d-heater" value="100"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="won" data-out="cost">+77,660원 <small>/ 한 달</small></div>
+      <div class="meter" aria-hidden="true"><i data-out="bar" style="width:100%"></i></div>
+      <div class="kwh" data-out="kwh">한 달 약 240kWh 더 써요</div>
+    </div>
+  </section>
+  <section class="device" data-device="radiator" aria-labelledby="dev-radiator">
+    <div class="device-head"><svg class="icon" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12v26M16 10v30M22 10v30M28 10v30M34 10v30M40 12v26"/><path d="M8 18h34M8 34h34"/><path d="M12 40v3M38 40v3"/></svg><h3 id="dev-radiator">전기 라디에이터</h3></div>
+    <p class="note">정격 약 1,500~2,500W. 설정 온도에 닿으면 꺼졌다 켜졌다 해요.</p>
+    <div class="device-inputs">
+      <div><label for="w-radiator">소비전력 (W)</label><input class="num" type="number" inputmode="numeric" min="0" max="5000" step="10" id="w-radiator" value="2000"></div>
+      <div><label for="d-radiator">켜져 있는 비율 (%)</label><input class="num" type="number" inputmode="numeric" min="0" max="100" step="5" id="d-radiator" value="40"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="won" data-out="cost">+60,270원 <small>/ 한 달</small></div>
+      <div class="meter" aria-hidden="true"><i data-out="bar" style="width:77.60751995879474%"></i></div>
+      <div class="kwh" data-out="kwh">한 달 약 192kWh 더 써요</div>
+    </div>
+  </section>
+  </div>
+
+  <div class="callout">
+    <p><strong>왜 같은 기기도 집마다 요금이 다를까요?</strong> 주택용 전기요금은 많이 쓸수록 kWh당 단가가 오르는 누진제예요. 이미 전기를 많이 쓰는 집은 같은 기기를 켜도 더 비싼 구간에서 계산돼요.</p>
+  </div>
+
+  <h2>계산에 쓴 요금 (주택용 저압)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>한 달 사용량</th><th class="n">기본요금</th><th class="n">kWh당 요금</th></tr></thead>
+    <tbody>
+      <tr><td>200kWh 이하</td><td class="n">910원</td><td class="n">120.0원</td></tr>
+      <tr><td>201~400kWh</td><td class="n">1,600원</td><td class="n">214.6원</td></tr>
+      <tr><td>400kWh 초과</td><td class="n">7,300원</td><td class="n">307.3원</td></tr>
+      <tr><td>1,000kWh 초과 (12~2월)</td><td class="n">-</td><td class="n">736.2원</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>기후환경요금 kWh당 9.0원, 연료비조정요금 kWh당 5.0원을 더했어요.</li>
+    <li>부가가치세 10%와 전력산업기반기금 2.7%를 더하고, 10원 미만은 버렸어요.</li>
+    <li>기본요금은 전체 사용량이 속한 구간의 금액 하나만 붙어요.</li>
+    <li>아파트 단일계약, 복지 할인, 대가족 할인은 반영하지 않았어요. 실제 고지서와 조금 다를 수 있어요.</li>
+  </ul>
+
+  <h2>가정한 것</h2>
+  <ul>
+    <li>소비전력은 시중 제품 표기의 대략적인 범위에서 고른 기본값이에요. 정확한 값은 제품 뒷면이나 상세 페이지의 ‘소비전력’을 보세요.</li>
+    <li>‘켜져 있는 비율’은 온도조절기 때문에 실제로 전기를 쓰는 시간의 비율을 어림한 값이에요. 방 온도, 단열, 설정 온도에 따라 크게 달라져요.</li>
+    <li>한 달 사용량 = 소비전력 × 켜져 있는 비율 × 하루 시간 × 30일.</li>
+  </ul>
+
+  <h2>출처</h2>
+  <ul class="sources">
+    <li><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" rel="noopener" target="_blank">한국전력공사 사이버지점, 주택용 전력(저압) 전기요금표</a></li>
+    <li><a href="https://biz.sbs.co.kr/amp/article/20000335912" rel="noopener" target="_blank">SBS Biz, 4분기 전기요금 동결·연료비조정단가 +5원 유지 (2026-09-21)</a></li>
+    <li><a href="https://v.daum.net/v/20240327150228687" rel="noopener" target="_blank">정부 부담금 정비 방안, 전력산업기반기금 요율 3.7%→3.2%→2.7% 단계 인하 (2024-03-27)</a></li>
+  </ul>
+  <p class="note">요금 확인일: 2026-12-13. 2023-05-16 개정 요금, 2026년 4분기까지 동결. 요금은 분기마다 바뀔 수 있어요.</p>
+
+  <p><a class="btn btn-ghost btn-block" href="/seonmulpick/guides/electric-blanket-vs-water-mat/">전기요 vs 온수매트 비교 글 보기</a></p>
+</div>
+<script type="application/json" id="heating-data">{"tariff":{"name":"주택용 전력(저압)","season":"기타계절 요금(1.1~6.30, 9.1~12.31) + 동계(12.1~2월 말) 슈퍼유저 구간","effective":"2023-05-16 개정 요금, 2026년 4분기까지 동결","checkedAt":"2026-12-13","tiers":[{"upTo":200,"basic":910,"rate":120},{"upTo":400,"basic":1600,"rate":214.6},{"upTo":null,"basic":7300,"rate":307.3}],"winterSuperUser":{"over":1000,"rate":736.2,"months":[12,1,2]},"climateRate":9,"fuelAdjustRate":5,"vat":0.1,"fundRate":0.027,"sources":[{"label":"한국전력공사 사이버지점, 주택용 전력(저압) 전기요금표","url":"https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp"},{"label":"SBS Biz, 4분기 전기요금 동결·연료비조정단가 +5원 유지 (2026-09-21)","url":"https://biz.sbs.co.kr/amp/article/20000335912"},{"label":"정부 부담금 정비 방안, 전력산업기반기금 요율 3.7%→3.2%→2.7% 단계 인하 (2024-03-27)","url":"https://v.daum.net/v/20240327150228687"}]},"devices":[{"id":"blanket","name":"전기요 (2인용)","icon":"blanket","watts":180,"duty":40,"range":"정격 약 100~250W","note":"온도조절기가 켰다 껐다 해서 정격보다 적게 써요."},{"id":"mat","name":"온수매트 (2인용)","icon":"mat","watts":350,"duty":40,"range":"정격 약 250~500W","note":"물이 데워진 뒤에는 히터가 쉬는 시간이 길어요."},{"id":"heater","name":"소형 전기히터","icon":"heater","watts":1000,"duty":100,"range":"정격 약 800~2,000W","note":"온도조절기가 없는 제품은 켜 둔 동안 계속 써요."},{"id":"radiator","name":"전기 라디에이터","icon":"radiator","watts":2000,"duty":40,"range":"정격 약 1,500~2,500W","note":"설정 온도에 닿으면 꺼졌다 켜졌다 해요."}],"defaults":{"hours":8,"baseKwh":250,"days":30}}</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="사이트 안내">
+      <a href="/seonmulpick/">처음으로</a>
+      <a href="/seonmulpick/quiz/">선물 퀴즈</a><a href="/seonmulpick/heating/">난방비</a><a href="/seonmulpick/housewarming/">집들이</a>
+      <a href="/seonmulpick/guides/electric-blanket-vs-water-mat/">전기요 vs 온수매트</a>
+      <a href="/seonmulpick/about/">운영 원칙</a>
+    </nav>
+    <p>선물픽은 상품을 직접 팔지 않아요. 고르는 기준을 정리하고, 상품 링크를 통해 구매가 이뤄지면 일정액의 수수료를 받을 수 있어요.</p>
+    <p>© 2026 선물픽</p>
+  </div>
+</footer>
+<script type="module" src="/seonmulpick/assets/js/heating-ui.js?v=mxkmwqt5"></script>
+</body>
+</html>
