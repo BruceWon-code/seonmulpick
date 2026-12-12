@@ -3,7 +3,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 export function buyButton(item) {
   if (item.url) {
-    return `<a class="btn btn-yuzu btn-block" href="${esc(item.url)}" target="_blank" rel="sponsored nofollow noopener" data-product="${esc(item.id)}">상품 보러 가기</a>`;
+    return `<a class="btn btn-yuzu btn-block" href="${esc(item.url)}" target="_blank" rel="sponsored nofollow noopener" data-product="${esc(item.id)}">이 조건으로 상품 보기</a>
+<p class="link-note">판매 사이트의 검색 결과로 이동해요. 위 기준을 하나씩 대조해 고르세요.</p>`;
   }
   return `<button class="btn btn-block" type="button" disabled>링크 준비 중</button>
 <p class="link-note">상품 링크를 준비하고 있어요. 위 고르는 기준을 먼저 확인해 보세요.</p>`;
