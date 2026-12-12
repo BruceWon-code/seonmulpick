@@ -43,8 +43,8 @@ legend:focus { outline: none; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--indigo); font-weight: 800; font-size: 26px; letter-spacing: -0.03em; }
 .logo .icon { width: 40px; height: 40px; }
-.nav { display: flex; gap: 4px; margin: 0 -8px; }
-.nav a { display: inline-block; padding: 10px 10px; min-height: 48px; line-height: 28px; font-size: 17px; font-weight: 700; text-decoration: none; color: var(--indigo); border-radius: var(--radius-small); }
+.nav { display: flex; flex-wrap: wrap; gap: 0 2px; margin: 0 -8px; }
+.nav a { display: inline-block; padding: 10px 9px; white-space: nowrap; min-height: 48px; line-height: 28px; font-size: 17px; font-weight: 700; text-decoration: none; color: var(--indigo); border-radius: var(--radius-small); }
 .nav a[aria-current="page"] { background: var(--sky); }
 
 main { padding: 28px 0 56px; }
