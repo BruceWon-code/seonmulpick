@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seonmulpick.com/sitemap.xml
+Sitemap: https://brucewon-code.github.io/seonmulpick/sitemap.xml
